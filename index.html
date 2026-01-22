@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoggy AI - Space Tutor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --space-bg: #020205;
+      --accent-yellow: #fdb931;
+      --user-bubble: rgba(79, 70, 229, 0.8);
+      --ai-bubble: rgba(30, 30, 46, 0.7);
+    }
+    body { 
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--space-bg);
+      color: #fff;
+      overflow: hidden;
+    }
+    .glass-panel {
+      background: rgba(15, 15, 25, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .shine-yellow {
+      box-shadow: 0 0 30px rgba(253, 185, 49, 0.15);
+    }
+    .text-glow-yellow {
+      text-shadow: 0 0 12px rgba(253, 185, 49, 0.4);
+    }
+    .text-glow-red {
+      text-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+    }
+    .text-glow-purple {
+      text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(253, 185, 49, 0.2);
+      border-radius: 10px;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    @keyframes moon-pulse {
+      0%, 100% { filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.1)); }
+      50% { filter: drop-shadow(0 0 70px rgba(255, 255, 255, 0.2)); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-10px) rotate(1deg); }
+      66% { transform: translateY(-5px) rotate(-1deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    @keyframes flow-active {
+      0% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(3px, -5px) scale(1.05); }
+      50% { transform: translate(-3px, -2px) scale(1); }
+      75% { transform: translate(2px, -4px) scale(1.05); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes shooting-star {
+      0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(1000px) translateY(1000px) rotate(-45deg); opacity: 0; }
+    }
+    .animate-float {
+      animation: float 5s ease-in-out infinite;
+    }
+    .animate-flow-active {
+      animation: flow-active 2s ease-in-out infinite;
+    }
+    .animate-shooting {
+      animation: shooting-star var(--duration) linear infinite;
+      animation-delay: var(--delay);
+    }
+    .user-bubble-shape {
+      border-radius: 24px 24px 4px 24px;
+    }
+    .ai-bubble-shape {
+      border-radius: 4px 24px 24px 24px;
+    }
+    .input-bar-glow {
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+    }
+    
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--duration) ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+    
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 0;
+      opacity: 0.15;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-[#020205]">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "Copy of Zoggy AI - Space Study Tutor",
+  "description": "Premium AI-powered learning platform with Zoggy the Alien tutor. Features image solving, voice chat, and multi-lingual support.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
